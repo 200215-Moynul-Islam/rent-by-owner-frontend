@@ -1,0 +1,189 @@
+.home {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 70vw minmax(0, 1fr);
+
+  height: calc(100vh - 70px);
+}
+
+.search-panel {
+  height: 100%;
+  padding: 24px;
+
+  background-color: #f5f5f5;
+
+  overflow-y: auto;
+}
+
+.search-panel-header {
+  margin-bottom: 20px;
+}
+
+.search-panel-header h2 {
+  margin-bottom: 6px;
+
+  font-size: 22px;
+}
+
+.search-panel-header p {
+  color: #666666;
+
+  font-size: 14px;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 24px 0 12px;
+}
+
+.results-header h3 {
+  font-size: 18px;
+}
+
+.results-header span {
+  font-size: 14px;
+  color: #666666;
+}
+
+.error-message {
+  margin-top: 12px;
+  padding: 10px;
+
+  border-radius: 6px;
+
+  background-color: #fee2e2;
+  color: #b91c1c;
+
+  font-size: 14px;
+}
+
+/* ============================= */
+/* Map */
+/* ============================= */
+
+.map-panel {
+  position: relative;
+
+  height: 100%;
+  min-width: 0;
+}
+
+/* ============================= */
+/* Map Mode Selector */
+/* ============================= */
+
+.map-mode-selector {
+  position: absolute;
+
+  top: 16px;
+  right: 16px;
+
+  z-index: 1000;
+
+  display: flex;
+
+  padding: 4px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.map-mode-option {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 8px 12px;
+
+  border: none;
+  border-radius: 6px;
+
+  background-color: transparent;
+
+  color: #555555;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.map-mode-option:hover {
+  background-color: #f5f5f5;
+}
+
+.map-mode-option.active {
+  background-color: #2563eb;
+
+  color: #ffffff;
+}
+
+/* ============================= */
+/* Radio Indicator */
+/* ============================= */
+
+.radio-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 14px;
+  height: 14px;
+
+  border: 2px solid currentColor;
+
+  border-radius: 50%;
+}
+
+.radio-indicator span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background-color: currentColor;
+
+  opacity: 0;
+}
+
+.map-mode-option.active .radio-indicator span {
+  opacity: 1;
+}
+
+/* ============================= */
+/* Map Instruction */
+/* ============================= */
+
+.map-instruction {
+  position: absolute;
+
+  top: 66px;
+  right: 16px;
+
+  z-index: 1000;
+
+  padding: 7px 10px;
+
+  background-color: rgba(255, 255, 255, 0.95);
+
+  border-radius: 6px;
+
+  color: #555555;
+
+  font-size: 12px;
+
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+}
