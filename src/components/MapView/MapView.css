@@ -1,4 +1,6 @@
 .map-container {
+  position: relative;
+
   width: 100%;
   height: 100%;
 }
@@ -11,4 +13,64 @@
 .leaflet-container {
   width: 100%;
   height: 100%;
+}
+
+/* ============================= */
+/* Radius Control */
+/* ============================= */
+
+.map-radius-control {
+  position: absolute;
+
+  top: 15px;
+  left: 50px;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 7px 10px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #dddddd;
+  border-radius: 7px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.map-radius-control label {
+  color: #555555;
+
+  font-size: 12px;
+}
+
+.map-radius-control select {
+  min-width: 75px;
+
+  padding: 5px 8px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+
+  background-color: #ffffff;
+
+  color: #333333;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.map-radius-control select:hover {
+  border-color: #2563eb;
+}
+
+.map-radius-control select:focus {
+  outline: none;
+
+  border-color: #2563eb;
 }

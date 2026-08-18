@@ -20,6 +20,7 @@ function Home() {
 
   // Nearby search is selected by default.
   const [mapMode, setMapMode] = useState("nearby");
+  const [radius, setRadius] = useState(10);
 
   async function handleSearch(query) {
     try {
@@ -54,22 +55,21 @@ function Home() {
     }
   }
 
-  async function handleMapLocationSelected(location) {
+  async function handleMapLocationSelected(latlng) {
     try {
       setLoading(true);
-      setError("");
 
       const response = await getNearbyDestinations(
-        location.lat,
-        location.lng,
-        25
+        latlng.lat,
+        latlng.lng,
+        radius
       );
 
-      setDestinations(response.data ?? response);
+      setDestinations(response.data ?? []);
     } catch (error) {
       console.error("Nearby search failed:", error);
 
-      setError("Failed to find nearby destinations.");
+      setDestinations([]);
     } finally {
       setLoading(false);
     }
@@ -169,6 +169,8 @@ function Home() {
           <MapView
             destinations={destinations}
             mapMode={mapMode}
+            radius={radius}
+            onRadiusChange={setRadius}
             onMapLocationSelected={handleMapLocationSelected}
             onBoundsSelected={handleBoundsSelected}
           />

@@ -17,7 +17,6 @@ function MapInteraction({ mapMode, onMapLocationSelected, onBoundsSelected }) {
   const map = useMap();
 
   const [startPoint, setStartPoint] = useState(null);
-
   const [rectangleBounds, setRectangleBounds] = useState(null);
 
   useEffect(() => {
@@ -112,6 +111,8 @@ function MapInteraction({ mapMode, onMapLocationSelected, onBoundsSelected }) {
 function MapView({
   destinations,
   mapMode,
+  radius,
+  onRadiusChange,
   onMapLocationSelected,
   onBoundsSelected,
 }) {
@@ -119,8 +120,28 @@ function MapView({
 
   const results = Array.isArray(destinations) ? destinations : [];
 
+  const radiusOptions = [1, 2, 3, 5, 10, 15, 20, 25];
+
   return (
     <div className="map-container">
+      {mapMode === "nearby" && (
+        <div className="map-radius-control">
+          <label htmlFor="map-radius">Radius</label>
+
+          <select
+            id="map-radius"
+            value={radius}
+            onChange={(event) => onRadiusChange(Number(event.target.value))}
+          >
+            {radiusOptions.map((value) => (
+              <option key={value} value={value}>
+                {value} km
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
       <MapContainer center={defaultCenter} zoom={6} className="map">
         <TileLayer
           attribution="&copy; OpenStreetMap contributors"
