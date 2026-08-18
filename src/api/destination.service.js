@@ -34,8 +34,8 @@ export async function autocompleteDestinations(query) {
 
 export async function getNearbyDestinations(latitude, longitude, radius) {
   const params = new URLSearchParams({
-    latitude,
-    longitude,
+    lat: latitude,
+    lon: longitude,
     radius,
   });
 
