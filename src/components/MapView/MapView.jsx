@@ -13,6 +13,25 @@ import {
 import "leaflet/dist/leaflet.css";
 import "./MapView.css";
 
+const MAX_BOUNDS_SIZE_KM = 50;
+
+function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+  const earthRadiusKm = 6371;
+
+  const latDifference = ((lat2 - lat1) * Math.PI) / 180;
+  const lonDifference = ((lon2 - lon1) * Math.PI) / 180;
+
+  const a =
+    Math.sin(latDifference / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(lonDifference / 2) ** 2;
+
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+  return earthRadiusKm * c;
+}
+
 function MapInteraction({ mapMode, onMapLocationSelected, onBoundsSelected }) {
   const map = useMap();
 
@@ -73,6 +92,21 @@ function MapInteraction({ mapMode, onMapLocationSelected, onBoundsSelected }) {
       const east = Math.max(startPoint.lng, event.latlng.lng);
 
       const west = Math.min(startPoint.lng, event.latlng.lng);
+
+      const widthKm = calculateDistanceKm(north, west, north, east);
+
+      const heightKm = calculateDistanceKm(south, west, north, west);
+
+      if (widthKm > MAX_BOUNDS_SIZE_KM || heightKm > MAX_BOUNDS_SIZE_KM) {
+        setRectangleBounds(null);
+        setStartPoint(null);
+
+        alert(
+          `Selected area is too large. Maximum allowed size is ${MAX_BOUNDS_SIZE_KM} km × ${MAX_BOUNDS_SIZE_KM} km.`
+        );
+
+        return;
+      }
 
       const bounds = {
         north,
